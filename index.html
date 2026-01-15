@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Método SC Shape em Casa | De R$ 233,90 por R$ 97</title>
+  <meta name="description" content="Treino em casa com método simples e objetivo. Oferta: de R$ 233,90 por R$ 97,00. Acesso imediato. Checkout seguro."/>
+
+  <style>
+    :root{
+      --bg:#050508;
+      --card: rgba(12,12,18,.64);
+      --stroke: rgba(255,255,255,.10);
+      --text:#f6f6f8;
+      --muted:#b9b9c9;
+      --orange:#ff7a18;
+      --orange2:#ffb000;
+      --green:#22c55e;
+      --shadow: 0 18px 70px rgba(0,0,0,.62);
+      --radius: 22px;
+      --max: 1180px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1100px 800px at 80% -10%, rgba(255,122,24,.30), transparent 60%),
+        radial-gradient(900px 650px at 10% 18%, rgba(255,176,0,.22), transparent 55%),
+        radial-gradient(900px 650px at 92% 78%, rgba(255,122,24,.16), transparent 58%),
+        linear-gradient(180deg, #030306, #050508 40%, #06060a);
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+    /* ===== Background FX ===== */
+    canvas#particles{
+      position:fixed; inset:0; z-index:-3;
+      width:100%; height:100%;
+      pointer-events:none;
+      opacity:.85;
+      filter:saturate(1.15);
+    }
+    .bgfx{position:fixed; inset:0; pointer-events:none; z-index:-2; overflow:hidden;}
+    .blob{
+      position:absolute;
+      width:760px; height:760px; border-radius:999px;
+      filter: blur(78px);
+      opacity:.35;
+      mix-blend-mode: screen;
+      animation: drift 16s var(--ease) infinite alternate;
+      transform: translate3d(0,0,0);
+    }
+    .b1{left:-240px; top:-240px; background: radial-gradient(circle at 30% 30%, rgba(255,176,0,.95), rgba(255,122,24,.18), transparent 70%);}
+    .b2{right:-280px; top:110px; background: radial-gradient(circle at 35% 35%, rgba(255,122,24,.88), rgba(255,176,0,.16), transparent 70%); animation-duration: 20s;}
+    .b3{left:12%; bottom:-300px; background: radial-gradient(circle at 40% 40%, rgba(255,122,24,.80), rgba(255,176,0,.14), transparent 72%); animation-duration: 24s;}
+    @keyframes drift{from{transform:translate3d(-18px,-14px,0) scale(1)} to{transform:translate3d(34px,22px,0) scale(1.10)}}
+
+    .grain{
+      position:fixed; inset:-35%;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+      opacity:.08; pointer-events:none; z-index:-1; mix-blend-mode:overlay;
+      animation: grainMove 10s linear infinite;
+    }
+    @keyframes grainMove{0%{transform:translate3d(0,0,0) rotate(0)} 100%{transform:translate3d(-9%,-7%,0) rotate(4deg)}}
+
+    /* ===== Topbar ===== */
+    .topbar{
+      position:sticky; top:0; z-index:70;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(6,6,10,.90), rgba(6,6,10,.35));
+      border-bottom:1px solid var(--stroke);
+    }
+    .topbar .inner{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:12px 0;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:950; letter-spacing:.3px;}
+    .badge{
+      font-size:12px; padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(255,122,24,.35);
+      background: rgba(255,122,24,.10);
+      color:#ffd2b2;
+      box-shadow: 0 0 0 4px rgba(255,122,24,.07);
+      white-space:nowrap;
+    }
+
+    /* ===== Buttons ===== */
+    .btn{
+      border:0; cursor:pointer; border-radius:999px;
+      padding:14px 18px; font-weight:950; letter-spacing:.2px;
+      transition: transform .18s var(--ease), box-shadow .18s var(--ease), filter .18s var(--ease);
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      text-decoration:none; user-select:none; will-change:transform;
+    }
+    .btn:active{transform:scale(.98)}
+    .btn-primary{
+      background: linear-gradient(135deg, var(--orange), var(--orange2));
+      color:#0b0b0f;
+      box-shadow: 0 20px 55px rgba(255,122,24,.24), 0 0 0 6px rgba(255,122,24,.10);
+      position:relative;
+      overflow:hidden;
+    }
+    .btn-primary::after{
+      content:"";
+      position:absolute; inset:-80px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 55%);
+      transform: translateX(-55%) rotate(12deg);
+      opacity:.0;
+      transition: opacity .25s var(--ease), transform .65s var(--ease);
+    }
+    .btn-primary:hover{filter:brightness(1.06); transform:translateY(-1px)}
+    .btn-primary:hover::after{opacity:.45; transform: translateX(15%) rotate(12deg)}
+    .btn-pulse{ animation: pulse 1.3s var(--ease) infinite; }
+    @keyframes pulse{
+      0%,100%{ box-shadow: 0 20px 55px rgba(255,122,24,.24), 0 0 0 6px rgba(255,122,24,.10); transform: translateY(0); }
+      50%{ box-shadow: 0 26px 70px rgba(255,122,24,.34), 0 0 0 9px rgba(255,122,24,.14); transform: translateY(-1px); }
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--stroke);
+      color: var(--text);
+      box-shadow: 0 12px 35px rgba(0,0,0,.28);
+    }
+    .btn-ghost:hover{transform:translateY(-1px); border-color: rgba(255,122,24,.25)}
+
+    /* ===== Hero ===== */
+    header.hero{padding: 44px 0 18px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(255,122,24,.32);
+      background: rgba(255,122,24,.09);
+      color:#ffd2b2; font-weight:900; font-size:13px;
+      margin-bottom:16px;
+    }
+    h1{
+      margin:0 0 12px;
+      font-size: clamp(34px, 4.3vw, 60px);
+      line-height:1.02;
+      letter-spacing:-.9px;
+    }
+    .grad{
+      background: linear-gradient(90deg, #fff, #ffe3cf 35%, #ffb000 70%, #ff7a18);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .lead{
+      color:var(--muted);
+      font-size: clamp(16px, 1.35vw, 20px);
+      line-height:1.55;
+      margin: 0 0 18px;
+      max-width: 58ch;
+    }
+    .hero-actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center;}
+    .trustline{
+      display:flex; flex-wrap:wrap; gap:12px;
+      margin-top: 14px;
+      color:#d7d7e6;
+      font-size:13px;
+      opacity:.95;
+    }
+    .tick{
+      display:flex; gap:8px; align-items:center;
+      padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.18);
+    }
+    .tick svg{width:16px;height:16px;color:var(--green)}
+
+    /* ===== Right hero cinematic panel (no image) ===== */
+    .cinema{
+      position:relative;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(420px 260px at 70% 20%, rgba(255,122,24,.40), transparent 62%),
+        radial-gradient(360px 260px at 25% 10%, rgba(255,176,0,.22), transparent 58%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      transform-style:preserve-3d;
+      will-change:transform;
+      padding: 18px;
+    }
+    .cinema::after{
+      content:"";
+      position:absolute; inset:auto -120px -160px -120px;
+      height: 260px;
+      background: radial-gradient(closest-side, rgba(255,122,24,.26), transparent 70%);
+      transform: rotate(10deg);
+      pointer-events:none;
+    }
+    .glowline{
+      position:absolute; left:-30%; top:10%;
+      width: 160%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,176,0,.75), rgba(255,122,24,.75), transparent);
+      opacity:.35;
+      filter: blur(.4px);
+      transform: rotate(-12deg);
+      animation: sweep 3.2s var(--ease) infinite alternate;
+    }
+    @keyframes sweep{from{transform:rotate(-12deg) translateX(-2%)} to{transform:rotate(-12deg) translateX(2%)}}
+
+    .stack{position:relative; z-index:2; display:grid; gap:12px;}
+    .metric{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.22);
+      padding: 12px 14px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      transform: translateZ(14px);
+    }
+    .metric b{font-weight:1000}
+    .metric .mini{color:var(--muted); font-size:12px; line-height:1.35}
+    .pillrow{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .pill{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(10,10,16,.58);
+      padding: 12px 12px;
+      font-size: 12px;
+      color:#e6e6f0;
+      transform: translateZ(12px);
+    }
+    .pill b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+    .pricebox{
+      border-radius: 20px;
+      border:1px solid rgba(255,122,24,.30);
+      background: rgba(255,122,24,.10);
+      padding: 14px 14px;
+      transform: translateZ(18px);
+      box-shadow: 0 18px 60px rgba(255,122,24,.08);
+    }
+    .strike{
+      color: rgba(255,255,255,.55);
+      text-decoration: line-through;
+      font-weight:900;
+      margin-right: 10px;
+    }
+    .price{
+      font-size: 40px;
+      font-weight: 1000;
+      letter-spacing:-1px;
+      margin: 6px 0 6px;
+    }
+    .small{color: var(--muted); font-size: 13px; line-height: 1.5;}
+
+    /* ===== Sections / Cards ===== */
+    section{padding: 56px 0}
+    .section-title{
+      margin:0 0 10px;
+      font-size: clamp(26px, 2.6vw, 40px);
+      letter-spacing:-.6px;
+    }
+    .section-sub{
+      margin:0 0 26px;
+      color: var(--muted);
+      line-height:1.6;
+      max-width: 78ch;
+    }
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::after{
+      content:"";
+      position:absolute; inset:auto -40px -70px -40px;
+      height: 150px;
+      background: radial-gradient(closest-side, rgba(255,122,24,.22), transparent 70%);
+      transform: rotate(10deg);
+      pointer-events:none;
+    }
+    .icon{
+      width:40px; height:40px; border-radius: 14px;
+      display:grid; place-items:center;
+      background: rgba(255,122,24,.12);
+      border:1px solid rgba(255,122,24,.25);
+      margin-bottom: 12px;
+    }
+    .card h3{margin:0 0 8px;font-size:18px}
+    .card p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}
+
+    /* ===== Social proof ===== */
+    .proof{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items:start;
+    }
+    .quote{
+      padding: 18px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .quote::before{
+      content:"“";
+      position:absolute;
+      top:-20px; left:16px;
+      font-size: 66px;
+      color: rgba(255,122,24,.38);
+      font-weight:1000;
+      line-height:1;
+    }
+    .quote::after{
+      content:"";
+      position:absolute; right:-70px; top:-70px;
+      width:180px; height:180px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,176,0,.28), transparent 70%);
+      filter: blur(10px);
+      pointer-events:none;
+    }
+    .quote p{margin: 12px 0 12px; color:#efeff7; line-height:1.6}
+    .who{display:flex; align-items:center; gap:10px; color: var(--muted); font-size: 13px;}
+    .avatar{
+      width:34px; height:34px; border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,176,0,.92), rgba(255,122,24,.2));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 0 0 4px rgba(255,122,24,.07);
+    }
+    .stars{
+      color: #ffd36b; font-weight:1000; letter-spacing: 1px;
+      margin-left:auto; font-size: 12px; opacity:.92;
+    }
+
+    /* ===== Offer ===== */
+    .offer{
+      display:grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 14px;
+      align-items:stretch;
+    }
+    .offer .card{padding:22px}
+    .tag-hot{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px; border-radius: 999px;
+      background: rgba(255,122,24,.10);
+      border: 1px solid rgba(255,122,24,.25);
+      color:#ffd2b2;
+      font-weight:1000;
+      font-size: 12px;
+    }
+    .list{
+      margin: 14px 0 0; padding: 0; list-style:none;
+      display:grid; gap:10px;
+    }
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.20);
+    }
+    .list svg{width:18px;height:18px;margin-top:2px;color:var(--green);flex:0 0 auto}
+
+    .checkout{display:grid; gap: 10px; height:100%;}
+    .timer{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border:1px dashed rgba(255,122,24,.40);
+      background: rgba(255,122,24,.06);
+      color:#ffe2cf;
+      position:relative;
+      overflow:hidden;
+    }
+    .timer::after{
+      content:"";
+      position:absolute; inset:-60px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,176,0,.22), transparent 60%);
+      opacity:.8;
+      transform: translateX(-12%);
+      animation: shimmer 3.4s var(--ease) infinite alternate;
+    }
+    @keyframes shimmer{from{transform:translateX(-15%)} to{transform:translateX(10%)}}
+    .timer b{color:#fff; position:relative; z-index:1}
+    .timer span{position:relative; z-index:1}
+    .timer .digits{
+      margin-left:auto;
+      font-variant-numeric: tabular-nums;
+      font-weight:1000;
+      letter-spacing: .8px;
+      color:#fff;
+      position:relative; z-index:1;
+    }
+
+    /* ===== Guarantee ===== */
+    .guarantee{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items:stretch;
+    }
+    .seal{display:flex; gap:14px; align-items:flex-start;}
+    .sealmark{
+      width:54px; height:54px; border-radius: 18px;
+      background: rgba(34,197,94,.12);
+      border:1px solid rgba(34,197,94,.30);
+      display:grid; place-items:center;
+      box-shadow: 0 0 0 6px rgba(34,197,94,.06);
+      flex:0 0 auto;
+    }
+    .sealmark svg{width:26px;height:26px;color:var(--green)}
+    .bigline{font-size: 16px; line-height: 1.6; color:#efeff7; margin: 6px 0 0;}
+    .note{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.22);
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* ===== FAQ ===== */
+    .faq{display:grid; gap:10px; max-width: 920px;}
+    details{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      transition: border-color .2s var(--ease), transform .2s var(--ease);
+    }
+    details[open]{border-color: rgba(255,122,24,.28)}
+    summary{
+      cursor:pointer; list-style:none; font-weight:1000;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{margin:10px 0 0;color:var(--muted);line-height:1.6;font-size:14px}
+
+    footer{
+      padding: 34px 0 88px;
+      border-top:1px solid var(--stroke);
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+    }
+
+    /* ===== Reveal ===== */
+    .reveal{opacity:0; transform: translateY(14px); filter: blur(2px);}
+    .reveal.in{opacity:1; transform: translateY(0); filter: blur(0); transition: opacity .75s var(--ease), transform .75s var(--ease), filter .75s var(--ease);}
+
+    /* ===== Sticky CTA (mobile) ===== */
+    .sticky-cta{
+      position:fixed; left:0; right:0; bottom:0;
+      z-index: 999;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, rgba(6,6,10,.10), rgba(6,6,10,.88));
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255,255,255,.10);
+      display:none;
+    }
+    .sticky-cta .row{
+      max-width: var(--max);
+      margin: 0 auto;
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+    }
+    .sticky-cta .price-mini{
+      font-weight:1000; letter-spacing:-.3px;
+      display:flex; flex-direction:column; line-height:1.05;
+    }
+    .sticky-cta .price-mini small{color:rgba(255,255,255,.55); font-weight:900; text-decoration:line-through}
+    .sticky-cta .price-mini b{font-size:16px}
+
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns: 1fr}
+      .grid-3{grid-template-columns: 1fr}
+      .proof{grid-template-columns: 1fr}
+      .offer{grid-template-columns: 1fr}
+      .guarantee{grid-template-columns: 1fr}
+      .pillrow{grid-template-columns: 1fr}
+      .sticky-cta{display:block}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important}
+      .reveal{opacity:1 !important; transform:none !important; filter:none !important}
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="particles"></canvas>
+  <div class="bgfx" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container">
+      <div class="inner">
+        <div class="brand">
+          <span class="badge">MÉTODO SC</span>
+          <span style="opacity:.9">Shape em Casa</span>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center">
+          <span class="badge" id="socialCount">🔥 2.318 pessoas acessando hoje</span>
+          <a class="btn btn-primary btn-pulse" href="https://pay.sunize.com.br/GnXBLmPN" target="_blank" rel="noopener">Comprar agora →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO (sem imagem) -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker reveal">
+            <span>⚡ Treinos curtos</span><span style="opacity:.7">•</span>
+            <span>Sem sair de casa</span><span style="opacity:.7">•</span>
+            <span>Acesso imediato</span>
+          </div>
+
+          <h1 class="reveal"><span class="grad">Defina o corpo em casa</span> com um método simples, direto e feito pra rotina real.</h1>
+
+          <p class="lead reveal">
+            O <b>Método SC – Shape em Casa</b> é um passo a passo prático pra você treinar em casa com clareza,
+            manter consistência e evoluir sem travar.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary btn-pulse" href="https://pay.sunize.com.br/GnXBLmPN" target="_blank" rel="noopener">
+              Garantir por R$ 97 →
+            </a>
+            <a class="btn btn-ghost" href="#oferta">Ver oferta</a>
+          </div>
+
+          <div class="trustline reveal">
+            <div class="tick">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Plano objetivo e guiado</span>
+            </div>
+            <div class="tick">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Pra iniciante e intermediário</span>
+            </div>
+            <div class="tick">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Treinos que cabem no dia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel cinemático -->
+        <div class="cinema reveal" id="tiltCine" aria-label="Oferta e benefícios">
+          <div class="glowline" aria-hidden="true"></div>
+
+          <div class="stack">
+            <div class="metric">
+              <div>
+                <b>🚀 Oferta especial</b>
+                <div class="mini">Condição ativa agora</div>
+              </div>
+              <div style="text-align:right">
+                <div class="mini"><span class="strike">R$ 233,90</span></div>
+                <b style="font-size:18px">R$ 97,00</b>
+              </div>
+            </div>
+
+            <div class="pricebox">
+              <div class="small"><span class="strike">R$ 233,90</span> <b>por</b></div>
+              <div class="price">R$ 97,00</div>
+              <div class="small">parcelamento disponível conforme opções no checkout</div>
+            </div>
+
+            <div class="pillrow">
+              <div class="pill"><b>📲 Acesso imediato</b>Liberação após confirmação</div>
+              <div class="pill"><b>🏠 100% em casa</b>Treinos práticos e diretos</div>
+            </div>
+
+            <a class="btn btn-primary btn-pulse" href="https://pay.sunize.com.br/GnXBLmPN" target="_blank" rel="noopener" style="padding:16px 18px">
+              Comprar agora por R$ 97 →
+            </a>
+
+            <div class="small" style="opacity:.95">
+              🔒 Checkout seguro • ⚠️ Resultados variam • Constância é essencial
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- BENEFÍCIOS -->
+  <section id="beneficios">
+    <div class="container">
+      <h2 class="section-title reveal">Por que esse método funciona?</h2>
+      <p class="section-sub reveal">
+        Porque você não precisa de plano complicado — você precisa de execução consistente com um caminho claro.
+      </p>
+
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="icon">🔥</div>
+          <h3>Progressão sem travar</h3>
+          <p>Um caminho claro pra evoluir, sem ficar perdido(a) e sem enrolação.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">⚙️</div>
+          <h3>Treino objetivo</h3>
+          <p>Você faz o que importa, do jeito certo, e evita o “treino aleatório”.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🧠</div>
+          <h3>Fácil de manter</h3>
+          <p>Quando o plano encaixa na rotina, você mantém constância — e a constância faz o resultado.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" class="reveal">
+        <a class="btn btn-primary btn-pulse" href="https://pay.sunize.com.br/GnXBLmPN" target="_blank" rel="noopener">
+          Quero começar por R$ 97 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVAS SOCIAIS -->
+  <section id="provas">
+    <div class="container">
+      <h2 class="section-title reveal">O que a galera está dizendo</h2>
+      <p class="section-sub reveal">Depoimentos em formato modelo (troque pelos seus prints/reviews reais quando quiser).</p>
+
+      <div class="proof">
+        <div class="quote reveal">
+          <p>“Eu precisava de algo simples em casa. Agora eu abro o método e sei exatamente o que fazer. Muito organizado.”</p>
+          <div class="who">
+            <span class="avatar" aria-hidden="true"></span>
+            <span><b>Cliente verificado</b> • 4 semanas</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+
+        <div class="quote reveal">
+          <p>“O melhor é que dá pra manter mesmo com rotina corrida. Quando fica fácil de seguir, eu não paro.”</p>
+          <div class="who">
+            <span class="avatar" aria-hidden="true"></span>
+            <span><b>Aluno(a)</b> • Rotina cheia</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+
+        <div class="quote reveal">
+          <p>“Sem enrolação. Plano direto e claro. Eu finalmente consegui ter constância.”</p>
+          <div class="who">
+            <span class="avatar" aria-hidden="true"></span>
+            <span><b>Cliente</b> • Começando do zero</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+
+        <div class="quote reveal">
+          <p>“Treinos objetivos e uma lógica que faz sentido. Bem melhor do que ficar improvisando.”</p>
+          <div class="who">
+            <span class="avatar" aria-hidden="true"></span>
+            <span><b>Cliente</b> • Foco total</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARANTIA -->
+  <section id="garantia">
+    <div class="container">
+      <h2 class="section-title reveal">Garantia (ajuste para o prazo real)</h2>
+      <p class="section-sub reveal">
+        Eu deixei esse bloco pronto. Se a sua garantia for 7/15/30 dias, é só trocar o número e o texto.
+      </p>
+
+      <div class="guarantee">
+        <div class="card reveal">
+          <div class="seal">
+            <div class="sealmark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2l3 5 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1 3-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight:1000; font-size:18px">Garantia de <span class="grad" style="background-clip:text;-webkit-background-clip:text;color:transparent">7 dias</span></div>
+              <div class="bigline">Teste o Método SC por 7 dias. Se você achar que não é pra você, solicite dentro do prazo.</div>
+            </div>
+          </div>
+          <div class="note" style="margin-top:14px">
+            <b>Importante:</b> ajuste esse texto para bater exatamente com a política real do seu produto/checkout.
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="seal">
+            <div class="sealmark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 22s8-4 8-10V7l-8-3-8 3v5c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight:1000; font-size:18px">Compra segura</div>
+              <div class="bigline">Checkout seguro e acesso conforme instruções após confirmação do pagamento.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <a class="btn btn-primary btn-pulse" href="https://pay.sunize.com.br/GnXBLmPN" target="_blank" rel="noopener">
+              Garantir por R$ 97 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section id="oferta">
+    <div class="container">
+      <h2 class="section-title reveal">Oferta especial ativa agora</h2>
+      <p class="section-sub reveal">Clique no botão e finalize. <b>De R$ 233,90 por R$ 97,00</b>.</p>
+
+      <div class="offer">
+        <div class="card reveal">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between">
+            <span class="tag-hot">🚀 Desconto liberado</span>
+            <span class="small">Checkout seguro</span>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small"><span class="strike">R$ 233,90</span> <b>por</b></div>
+            <div class="price">R$ 97,00</div>
+            <div class="small">parcelamento disponível conforme opções no checkout</div>
+          </div>
+
+          <ul class="list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><b>Acesso imediato</b><div class="small">liberação após confirmação</div></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><b>Treino em casa</b><div class="small">prático e direto</div></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><b>Plano organizado</b><div class="small">pra você não travar</div></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card reveal checkout">
+          <div class="timer">
+            <span>⏳ Condição especial expira em:</span>
+            <span class="digits" id="countdown">15:00</span>
+          </div>
+
+          <a class="btn btn-primary btn-pulse" style="padding:16px 18px; font-size:16px"
+             href="https://pay.sunize.com.br/GnXBLmPN" target="_blank" rel="noopener">
+            Comprar agora por R$ 97 →
+          </a>
+
+          <a class="btn btn-ghost" href="#faq">Tirar dúvidas (FAQ)</a>
+
+          <div class="small">
+            🔒 Redirecionamento para o checkout seguro.  
+            ⚠️ Resultados variam de pessoa para pessoa. Constância é essencial.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title reveal">Dúvidas frequentes</h2>
+      <p class="section-sub reveal">Respostas rápidas pra você decidir.</p>
+
+      <div class="faq">
+        <details class="reveal">
+          <summary>Serve pra iniciantes?</summary>
+          <p>Sim. Você começa no seu nível e evolui com consistência, sem travar.</p>
+        </details>
+
+        <details class="reveal">
+          <summary>Preciso de equipamentos?</summary>
+          <p>É focado em treinar em casa. Se você tiver itens simples, pode ajudar, mas a base é a execução consistente do plano.</p>
+        </details>
+
+        <details class="reveal">
+          <summary>Como acesso após comprar?</summary>
+          <p>Após a confirmação do pagamento, você recebe as instruções de acesso conforme o fluxo do produto/checkout.</p>
+        </details>
+
+        <details class="reveal">
+          <summary>Em quanto tempo vejo resultado?</summary>
+          <p>Depende de consistência, rotina e hábitos. O método facilita manter o treino, que é o principal fator de evolução.</p>
+        </details>
+      </div>
+
+      <div style="margin-top:18px" class="reveal">
+        <a class="btn btn-primary btn-pulse" href="https://pay.sunize.com.br/GnXBLmPN" target="_blank" rel="noopener">
+          Garantir minha vaga por R$ 97 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between">
+        <div>© <span id="year"></span> Método SC — Shape em Casa</div>
+        <div style="opacity:.85">Ajuste o texto de garantia conforme sua política real.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky CTA (mobile) -->
+  <div class="sticky-cta" role="region" aria-label="Comprar agora">
+    <div class="row">
+      <div class="price-mini">
+        <small>R$ 233,90</small>
+        <b>R$ 97,00</b>
+      </div>
+      <a class="btn btn-primary btn-pulse" href="https://pay.sunize.com.br/GnXBLmPN" target="_blank" rel="noopener" style="padding:12px 16px">
+        Comprar →
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // ===== UTIL =====
+    const $ = (q, el=document) => el.querySelector(q);
+    const $$ = (q, el=document) => [...el.querySelectorAll(q)];
+    $('#year').textContent = new Date().getFullYear();
+
+    // ===== Reveal on scroll =====
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.12});
+    $$('.reveal').forEach(el => io.observe(el));
+
+    // ===== "live" social count (simulado) =====
+    const social = $('#socialCount');
+    let base = 2318;
+    setInterval(()=>{
+      const delta = Math.floor(Math.random()*9) - 3;
+      base = Math.max(1800, base + delta);
+      social.textContent = `🔥 ${base.toLocaleString('pt-BR')} pessoas acessando hoje`;
+    }, 3200);
+
+    // ===== Countdown (15 min) =====
+    let seconds = 15 * 60;
+    const cd = $('#countdown');
+    setInterval(()=>{
+      seconds = Math.max(0, seconds - 1);
+      const mm = String(Math.floor(seconds/60)).padStart(2,'0');
+      const ss = String(seconds%60).padStart(2,'0');
+      cd.textContent = `${mm}:${ss}`;
+    }, 1000);
+
+    // ===== 3D tilt (cinema panel) =====
+    const cine = $('#tiltCine');
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+    function onMove(e){
+      const r = cine.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      const rx = clamp((0.5 - y) * 10, -9, 9);
+      const ry = clamp((x - 0.5) * 12, -10, 10);
+      cine.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+      cine.style.transition = 'transform 60ms linear';
+    }
+    function onLeave(){
+      cine.style.transition = 'transform 550ms cubic-bezier(.2,.8,.2,1)';
+      cine.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
+    }
+    if(cine){
+      cine.addEventListener('mousemove', onMove);
+      cine.addEventListener('mouseleave', onLeave);
+    }
+
+    // ===== Particles (heavy) =====
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    function resize(){
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.floor(innerWidth * dpr);
+      canvas.height = Math.floor(innerHeight * dpr);
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const PCOUNT = prefersReduced ? 0 : (innerWidth < 920 ? 55 : 95);
+    const rand = (a,b)=> Math.random()*(b-a)+a;
+
+    let particles = Array.from({length:PCOUNT}).map(()=>({
+      x: rand(0, innerWidth),
+      y: rand(0, innerHeight),
+      r: rand(0.7, 2.2),
+      vx: rand(-0.25, 0.45),
+      vy: rand(-0.18, 0.40),
+      a: rand(0.12, 0.55),
+      hue: Math.random() < .65 ? '255,122,24' : '255,176,0'
+    }));
+
+    let t = 0;
+    function tick(){
+      if(prefersReduced) return;
+      t += 0.01;
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+
+      // glow vignette
+      const g = ctx.createRadialGradient(innerWidth*0.55, innerHeight*0.35, 40, innerWidth*0.55, innerHeight*0.35, Math.max(innerWidth, innerHeight));
+      g.addColorStop(0, 'rgba(255,122,24,0.07)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0,0,innerWidth,innerHeight);
+
+      // particles
+      for (let p of particles){
+        p.x += p.vx + Math.sin(t + p.y*0.002)*0.12;
+        p.y += p.vy + Math.cos(t + p.x*0.002)*0.10;
+
+        if(p.x < -20) p.x = innerWidth + 20;
+        if(p.x > innerWidth + 20) p.x = -20;
+        if(p.y < -20) p.y = innerHeight + 20;
+        if(p.y > innerHeight + 20) p.y = -20;
+
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(${p.hue}, ${p.a})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+
+      // connecting lines
+      for (let i=0;i<particles.length;i++){
+        for (let j=i+1;j<particles.length;j++){
+          const a = particles[i], b = particles[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d = Math.sqrt(dx*dx + dy*dy);
+          if (d < 110){
+            const alpha = (1 - d/110) * 0.12;
+            ctx.strokeStyle = `rgba(255,122,24, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    // ===== Smooth anchor scroll =====
+    document.addEventListener('click', (e)=>{
+      const a = e.target.closest('a[href^="#"]');
+      if(!a) return;
+      const id = a.getAttribute('href');
+      const el = document.querySelector(id);
+      if(!el) return;
+      e.preventDefault();
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  </script>
+</body>
+</html>
